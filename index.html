@@ -14521,12 +14521,12 @@ body.nb-studio[data-nb-layout="book"] .nb-book-stage{
   border-left:0;
 }
 
-/* ── 4. Ruhige Architektur-Kartenoptik ──────────────────────────────── */
+/* ── 4. Ruhige Architektur-Kartenoptik (API-frei auf OSM) ───────────── */
 body.nb-studio.nb-basemap-studio:not(.nb-sat-active) #map .leaflet-tile-pane{
-  filter:saturate(0.72) sepia(0.09) contrast(0.97) brightness(1.01);
+  filter:grayscale(0.78) sepia(0.14) brightness(1.05) contrast(0.92);
 }
 html[data-theme="dark"] body.nb-studio.nb-basemap-studio:not(.nb-sat-active) #map .leaflet-tile-pane{
-  filter:saturate(0.85) contrast(1.06) brightness(0.95);
+  filter:invert(1) hue-rotate(180deg) saturate(0.24) brightness(0.84) contrast(1.06);
 }
 /* Wärmenetz-Trassen mit sanftem Glow auf der ruhigen Karte */
 body.nb-studio #map .leaflet-pane.leaflet-netzPane-pane{
@@ -19435,9 +19435,9 @@ Turnhalle;Öffentlich;1982;A;850</div>
 (function () {
   var v = '0.1.0';
   if (v.indexOf('__') === 0) v = 'dev';            // ungebaut → Platzhalter steht noch
-  var d = '2026-12-14';
+  var d = '2026-12-16';
   if (d.indexOf('__') === 0) d = '';
-  var c = 'c04b586';
+  var c = '7044706';
   if (c.indexOf('__') === 0) c = '';
   window.APP_VERSION = v;
   window.APP_BUILD_DATE = d;
@@ -261797,8 +261797,6 @@ html.ne-offen{overflow:hidden}
 
   let _nbInitDone = false;
   let _nbBasemapMode = 'studio'; // 'studio' | 'osm' | 'satellit'
-  let _nbTileLight = null;
-  let _nbTileDark = null;
   let _nbSimTimer = null;
   let _nbSyncTimer = null;
   let _nbPreferredMapLayout = 'split'; // merkt sich split vs flight bei Seitenwechsel
@@ -261819,37 +261817,11 @@ html.ne-offen{overflow:hidden}
       .replace(/"/g, '&quot;');
   }
 
-  // ── 1. Ruhige Architektur-Kartenoptik (Carto Positron / Dark Matter) ──
-  function _ensureStudioTiles() {
-    const L = window.L;
-    if (!L) return false;
-    if (!_nbTileLight) {
-      _nbTileLight = L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
-        {
-          attribution: '© OpenStreetMap · © CARTO',
-          subdomains: 'abcd',
-          maxZoom: 20,
-        },
-      );
-    }
-    if (!_nbTileDark) {
-      _nbTileDark = L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        {
-          attribution: '© OpenStreetMap · © CARTO',
-          subdomains: 'abcd',
-          maxZoom: 20,
-        },
-      );
-    }
-    return true;
-  }
-
+  // ── 1. Ruhige Architektur-Kartenoptik (API-frei auf OSM + Studio-Filter) ──
   function _clearBaseTiles() {
     const m = window.map;
     if (!m) return;
-    for (const t of [window.osmTile, window.esriTile, _nbTileLight, _nbTileDark]) {
+    for (const t of [window.osmTile, window.esriTile]) {
       if (t && m.hasLayer(t)) m.removeLayer(t);
     }
   }
@@ -261858,7 +261830,6 @@ html.ne-offen{overflow:hidden}
     const m = window.map;
     if (!m) return _nbBasemapMode;
     _nbBasemapMode = mode === 'osm' || mode === 'satellit' ? mode : 'studio';
-    _ensureStudioTiles();
     _clearBaseTiles();
 
     if (_nbBasemapMode === 'satellit') {
@@ -261869,8 +261840,7 @@ html.ne-offen{overflow:hidden}
       if (window.osmTile) window.osmTile.addTo(m);
       document.body.classList.remove('nb-sat-active', 'nb-basemap-studio');
     } else {
-      const activeStudio = _isDark() ? _nbTileDark : _nbTileLight;
-      if (activeStudio) activeStudio.addTo(m);
+      if (window.osmTile) window.osmTile.addTo(m);
       document.body.classList.remove('nb-sat-active');
       document.body.classList.add('nb-basemap-studio');
     }
