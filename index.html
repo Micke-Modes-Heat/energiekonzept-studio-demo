@@ -15556,12 +15556,14 @@ body.nb-studio #sidebar .total-card{
 }
 
 /* Menüs aus dem Flight-Deck-Projektbutton sauber positionieren */
-body.nb-studio #projekt-menu{
+body.nb-studio #ui-proj-menu{
   position:fixed!important;
   top:62px!important;
   left:14px!important;
   z-index:1650!important;
   border-radius:14px!important;
+  max-height:calc(100vh - 80px);
+  overflow-y:auto;
 }
 body.nb-studio #mehr-menu{
   position:fixed!important;
@@ -15569,6 +15571,8 @@ body.nb-studio #mehr-menu{
   right:14px!important;
   z-index:1650!important;
   border-radius:14px!important;
+  max-height:calc(100vh - 70px);
+  overflow-y:auto;
 }
 
 /* ── 8. Interaktive 5-Schritte-Kunden-Demo-Tour ─────────────────────── */
@@ -19818,9 +19822,9 @@ Turnhalle;Öffentlich;1982;A;850</div>
 (function () {
   var v = '0.1.0';
   if (v.indexOf('__') === 0) v = 'dev';            // ungebaut → Platzhalter steht noch
-  var d = '2026-12-16';
+  var d = '2026-12-17';
   if (d.indexOf('__') === 0) d = '';
-  var c = '65a662b';
+  var c = '280635b';
   if (c.indexOf('__') === 0) c = '';
   window.APP_VERSION = v;
   window.APP_BUILD_DATE = d;
@@ -264720,13 +264724,12 @@ html.ne-offen{overflow:hidden}
     const docTitle = document.getElementById('nb-doc-title');
     const docMeta = document.getElementById('nb-doc-meta');
     const docSum = document.getElementById('nb-doc-summary');
-    const emptyCta = document.getElementById('nb-empty-cta');
     if (docTitle) docTitle.textContent = projName;
     if (docMeta) docMeta.textContent = `${activeVar} · ${year}`;
 
     if (docSum) {
       if (geb.length === 0) {
-        docSum.innerHTML = 'Starte direkt links auf der Karte oder lade das Musterquartier <strong>Birkenhof</strong> – das Konzeptbuch schreibt Bedarf, Wärmenetz und Wirtschaftlichkeit automatisch live mit.';
+        docSum.innerHTML = 'Zeichne links ein Plangebiet auf der Karte oder lade Gebäudedaten – Bedarf, Wärmenetz und Wirtschaftlichkeit rechnen automatisch live mit.';
       } else {
         const laenge = document.getElementById('lp-netz-laenge')?.textContent?.trim();
         const netzSatz = edges.length > 0 && laenge && laenge !== '—'
@@ -264742,7 +264745,6 @@ html.ne-offen{overflow:hidden}
         docSum.innerHTML = `Bei <strong>${geb.length} Gebäuden</strong>${bedarfTeil}${netzSatz}${ergebnisSatz}`;
       }
     }
-    if (emptyCta) emptyCta.hidden = geb.length > 0;
 
     // Center-View vs Fachpanel-Slot Zustand synchron halten
     const centerActive = [
@@ -264805,9 +264807,9 @@ html.ne-offen{overflow:hidden}
     // Ecke oben links
     const tl = document.createElement('div');
     tl.id = 'nb-hud-tl';
-    tl.className = 'nb-hud nb-hud-tl';
+    tl.className = 'nb-hud nb-hud-tl ui-proj-wrap';
     tl.innerHTML = `
-    <button type="button" class="nb-brand-pill" data-click="uiMenuUmschalten('projekt-menu')" title="Projektdatei öffnen, speichern oder wechseln">
+    <button type="button" class="nb-brand-pill" data-click="uiMenuUmschalten('ui-proj-menu')" title="Projektdatei öffnen, speichern oder wechseln">
       <span class="nb-brand-mark">E</span>
       <span class="nb-brand-txt"><strong id="nb-hud-proj">Neues Energiekonzept</strong><small id="nb-hud-sub">Hauptplan · 2026</small></span>
     </button>
@@ -264815,7 +264817,6 @@ html.ne-offen{overflow:hidden}
     <button type="button" class="nb-chip-btn" data-click="d3dUmschalten()" title="3D-Gebäudeansicht umschalten">3D</button>
     <button type="button" class="nb-chip-btn" data-click="toggleEbenenPanel()" title="Kartenstil, PV, Netz &amp; Ebenen">Ebenen</button>
     <button type="button" class="nb-chip-btn hide-sm" data-click="uiBefehlssucheOeffnen()" title="Jede Funktion per Name finden (Strg+K)">⌘K</button>
-    <button type="button" class="nb-chip-btn demo-cta" id="btn-nb-demo" data-click="nbDemoStarten()" title="Interaktive 5-Schritte-Kundendemo mit Musterquartier Birkenhof">▶ Demo</button>
   `;
     mapEl.appendChild(tl);
     disableProp(tl);
@@ -264909,10 +264910,6 @@ html.ne-offen{overflow:hidden}
         <button type="button" class="nb-mast-meta" id="nb-doc-meta" data-click="variantenMenuToggle()" title="Variante wechseln oder neue Variante anlegen">Hauptplan · 2026</button>
       </div>
       <p class="nb-live-summary" id="nb-doc-summary"></p>
-      <div class="nb-empty-cta" id="nb-empty-cta">
-        <button type="button" class="nb-cta-primary" data-click="nbQuickLoadBirkenhof()">Musterquartier Birkenhof laden</button>
-        <button type="button" class="nb-cta-secondary" data-click="nbDemoStarten()">▶ 5-Schritte-Kundendemo</button>
-      </div>
     </div>
 
     <nav class="nb-chapters" aria-label="Konzept-Kapitel">
@@ -265010,6 +265007,35 @@ html.ne-offen{overflow:hidden}
     }
   }
 
+  function _setupStudioMenus() {
+    // Menüs aus dem ausgeblendeten Alt-Header auf document.body heben, damit Projekt- & ⋯-Menü direkt öffnen
+    const projMenu = document.getElementById('ui-proj-menu');
+    if (projMenu) {
+      projMenu.classList.add('ui-proj-wrap');
+      if (projMenu.parentElement !== document.body) {
+        document.body.appendChild(projMenu);
+      }
+    }
+    const mehrMenu = document.getElementById('mehr-menu');
+    if (mehrMenu) {
+      if (mehrMenu.parentElement !== document.body) {
+        document.body.appendChild(mehrMenu);
+      }
+      if (!mehrMenu.querySelector('#btn-nb-menu-demo')) {
+        const demoBtn = document.createElement('button');
+        demoBtn.type = 'button';
+        demoBtn.id = 'btn-nb-menu-demo';
+        demoBtn.setAttribute('role', 'menuitem');
+        demoBtn.dataset.click = 'nbDemoStarten()';
+        demoBtn.title = 'Interaktive 5-Schritte-Kundendemo mit Musterquartier Birkenhof starten';
+        demoBtn.innerHTML = '<svg class="ui-i"><use href="#ui-i-play"/></svg>Interaktive Demo-Tour (Musterquartier)';
+        const firstGrp = mehrMenu.querySelector('.ui-menu-grp');
+        if (firstGrp) firstGrp.insertAdjacentElement('afterend', demoBtn);
+        else mehrMenu.prepend(demoBtn);
+      }
+    }
+  }
+
   function nbInit() {
     if (_nbInitDone || typeof document === 'undefined') return;
     const main = document.querySelector('.main');
@@ -265021,6 +265047,7 @@ html.ne-offen{overflow:hidden}
 
     _buildFlightDeckHud(mapEl);
     _buildNotebookStage(main);
+    _setupStudioMenus();
     _enhanceGebietPanel();
     _enhanceErzeugerPanel();
     _enhanceElektroPanel();
