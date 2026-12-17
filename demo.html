@@ -14365,7 +14365,7 @@ body[data-ek-mode="standard"] [data-wirkung="waermenetz"]{
 
 /* ══════════════════════════════════════════════════════════════════════
    notebook-studio.css — Isolierte „Karosserie“ für Energiekonzept Studio
-   Architektur: 50/50 „Energy Flight-Deck × Living Concept Notebook“
+   Architektur: 54/46 bzw. 42/58 „Energy Flight-Deck × Living Concept Notebook“
    Liegt als letzte Schicht über app.css + rahmen.css.
    Alle Fach- und Rechenmodule bleiben unangetastet (siehe SYNC_BOUNDARY.md).
    ══════════════════════════════════════════════════════════════════════ */
@@ -14376,7 +14376,7 @@ body[data-ek-mode="standard"] [data-wirkung="waermenetz"]{
   --nb-book:#FCFBF8;
   --nb-book-2:#F3F0E9;
   --nb-book-border:#E3DDD2;
-  --nb-hud:rgba(255,255,255,0.90);
+  --nb-hud:rgba(255,255,255,0.92);
   --nb-hud-solid:#FFFFFF;
   --nb-hud-2:rgba(241,243,246,0.92);
   --nb-hud-border:rgba(22,24,28,0.11);
@@ -14416,9 +14416,9 @@ html[data-theme="dark"]{
   --nb-book:#15171B;
   --nb-book-2:#1D2026;
   --nb-book-border:#2A2E37;
-  --nb-hud:rgba(19,22,28,0.88);
+  --nb-hud:rgba(19,22,28,0.90);
   --nb-hud-solid:#161920;
-  --nb-hud-2:rgba(32,37,46,0.88);
+  --nb-hud-2:rgba(32,37,46,0.90);
   --nb-hud-border:rgba(255,255,255,0.11);
   --nb-shadow:0 12px 34px rgba(0,0,0,0.48),0 2px 8px rgba(0,0,0,0.32);
 
@@ -14446,18 +14446,22 @@ html[data-theme="dark"]{
   --crit-bg:rgba(249,115,22,0.16);
 }
 
-/* ── 2. Alt-Rahmen ausblenden (DOM bleibt für Motor & E2E aktiv) ─────── */
+/* ── 2. Alt-Rahmen & alte Sidebar-Navigation vollständig ausblenden ─── */
 body.nb-studio header.ui-frame,
 body.nb-studio #ek-rail,
 body.nb-studio #footer-status,
 body.nb-studio .lp-toggle,
 body.nb-studio #sidebar-toggle,
 body.nb-studio #variant-banner,
-body.nb-studio #ek-map-quickstart{
+body.nb-studio #ek-map-quickstart,
+body.nb-studio #ui-seitennav,
+body.nb-studio #analyse-view-tabs,
+body.nb-studio #nb-slot-panel .ui-lp-kopf,
+body.nb-studio #nb-slot-panel .lp-step{
   display:none!important;
 }
 
-/* ── 3. Grundstruktur: 54/46 Flight-Deck × Living Concept Notebook ───── */
+/* ── 3. Grundstruktur: 54/46 bzw. 42/58 Flight-Deck × Studio-Notebook ── */
 body.nb-studio{
   background:var(--nb-canvas);
   color:var(--text);
@@ -14482,6 +14486,10 @@ body.nb-studio #map{
 body.nb-studio[data-nb-layout="split"] #map{
   flex:0 0 54%!important;
   width:54%!important;
+}
+body.nb-studio[data-nb-layout="split"].nb-wide-center #map{
+  flex:0 0 42%!important;
+  width:42%!important;
 }
 body.nb-studio[data-nb-layout="flight"] #map{
   flex:1 1 100%!important;
@@ -14512,6 +14520,10 @@ body.nb-studio[data-nb-layout="split"] .nb-book-stage{
   flex:1 1 46%;
   width:46%;
 }
+body.nb-studio[data-nb-layout="split"].nb-wide-center .nb-book-stage{
+  flex:1 1 58%;
+  width:58%;
+}
 body.nb-studio[data-nb-layout="flight"] .nb-book-stage{
   display:none!important;
 }
@@ -14521,14 +14533,15 @@ body.nb-studio[data-nb-layout="book"] .nb-book-stage{
   border-left:0;
 }
 
-/* ── 4. Ruhige Architektur-Kartenoptik (API-frei auf OSM) ───────────── */
+/* ── 4. Farbenfrohe Topografie- & Architekturkarte (kein Schwarz-Weiß!) */
 body.nb-studio.nb-basemap-studio:not(.nb-sat-active) #map .leaflet-tile-pane{
-  filter:grayscale(0.78) sepia(0.14) brightness(1.05) contrast(0.92);
+  filter:saturate(1.06) contrast(1.02);
+  transition:filter .3s ease;
 }
 html[data-theme="dark"] body.nb-studio.nb-basemap-studio:not(.nb-sat-active) #map .leaflet-tile-pane{
-  filter:invert(1) hue-rotate(180deg) saturate(0.24) brightness(0.84) contrast(1.06);
+  filter:invert(1) hue-rotate(180deg) saturate(0.75) brightness(0.90) contrast(1.06);
 }
-/* Wärmenetz-Trassen mit sanftem Glow auf der ruhigen Karte */
+/* Wärmenetz-Trassen mit feinem Glow über der Karte */
 body.nb-studio #map .leaflet-pane.leaflet-netzPane-pane{
   filter:drop-shadow(0 0 4px rgba(201,106,11,0.34));
 }
@@ -14637,6 +14650,14 @@ body.nb-studio #ebenen-panel{
   max-width:calc(100% - 260px);
   flex-wrap:wrap;
 }
+body.nb-studio.nb-wide-center[data-nb-layout="split"] .nb-hud-tl{
+  max-width:calc(100% - 140px);
+}
+body.nb-studio.nb-wide-center[data-nb-layout="split"] .nb-ring-stats,
+body.nb-studio.nb-wide-center[data-nb-layout="split"] .nb-brand-txt small,
+body.nb-studio.nb-wide-center[data-nb-layout="split"] .nb-chip-btn.hide-sm{
+  display:none;
+}
 .nb-brand-pill{
   all:unset;
   cursor:pointer;
@@ -14662,7 +14683,7 @@ body.nb-studio #ebenen-panel{
   flex:none;
 }
 .nb-brand-txt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
-.nb-brand-txt strong{font-size:12.5px;font-weight:700;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nb-brand-txt strong{font-size:12.5px;font-weight:700;max-width:155px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nb-brand-txt small{font-size:10.5px;color:var(--muted)}
 .nb-hud-sep{width:1px;height:20px;background:var(--nb-hud-border);flex:none}
 .nb-chip-btn{
@@ -14810,7 +14831,7 @@ body.nb-studio[data-nb-layout="flight"] .nb-hud-sim{
   display:none;
   grid-template-columns:repeat(2,1fr);
   gap:5px;
-  width:236px;
+  width:250px;
 }
 body.nb-studio[data-nb-layout="flight"] .nb-hud-quick{display:grid}
 .nb-quick-btn{
@@ -14847,21 +14868,24 @@ body.nb-studio[data-nb-layout="split"] .hint{
   overflow:hidden;
   text-overflow:ellipsis;
 }
+body.nb-studio.nb-wide-center[data-nb-layout="split"] .hint{
+  left:21%!important;
+  max-width:calc(42% - 32px);
+}
 body.nb-studio .ek-netz-map-bar{
   bottom:82px!important;
   border-radius:999px!important;
 }
-/* Erzeuger-Badges & Kartenlegende sauber unterhalb des rechten Flight-Deck-HUDs */
 body.nb-studio #erzeuger-status{
   top:76px!important;
 }
 body.nb-studio .leaflet-top.leaflet-right .wk-legende{margin-top:126px!important}
 html[data-theme="dark"] body.nb-studio .leaflet-container{background:#12161D!important}
 
-/* ── 6. Living Concept Notebook (Rechte Editorial-Hälfte) ───────────── */
+/* ── 6. Living Concept Notebook (Rechte Studio-Hälfte) ──────────────── */
 .nb-book-bar{
   height:48px;
-  padding:0 16px;
+  padding:0 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -14929,10 +14953,17 @@ html[data-theme="dark"] body.nb-studio .leaflet-container{background:#12161D!imp
 
 /* Editorial Masthead + automatisch mitrechnende Zusammenfassung */
 .nb-masthead{
-  padding:18px 24px 14px;
+  padding:15px 22px 12px;
   border-bottom:1px solid var(--nb-book-border);
   background:var(--nb-book);
   flex-shrink:0;
+}
+body.nb-studio.nb-wide-center .nb-masthead{
+  padding:10px 22px 9px;
+}
+body.nb-studio.nb-wide-center .nb-live-summary{
+  font-size:12px;
+  margin-top:4px;
 }
 .nb-mast-top{
   display:flex;
@@ -14944,7 +14975,7 @@ html[data-theme="dark"] body.nb-studio .leaflet-container{background:#12161D!imp
 .nb-mast-title{
   margin:0;
   font-family:var(--nb-serif);
-  font-size:23px;
+  font-size:21px;
   font-weight:700;
   letter-spacing:-.015em;
   line-height:1.2;
@@ -14965,9 +14996,9 @@ html[data-theme="dark"] body.nb-studio .leaflet-container{background:#12161D!imp
 }
 .nb-mast-meta:hover{border-color:var(--brand);color:var(--brand)}
 .nb-live-summary{
-  margin:8px 0 0;
-  font-size:13px;
-  line-height:1.55;
+  margin:6px 0 0;
+  font-size:12.5px;
+  line-height:1.5;
   color:var(--muted);
 }
 .nb-live-summary strong{color:var(--text);font-weight:700}
@@ -14977,7 +15008,7 @@ html[data-theme="dark"] body.nb-studio .leaflet-container{background:#12161D!imp
   display:flex;
   flex-wrap:wrap;
   gap:8px;
-  margin-top:11px;
+  margin-top:10px;
 }
 .nb-empty-cta[hidden]{display:none!important}
 .nb-cta-primary{
@@ -15011,54 +15042,174 @@ html[data-theme="dark"] body.nb-studio .leaflet-container{background:#12161D!imp
 }
 .nb-cta-secondary:hover{border-color:var(--brand);color:var(--brand)}
 
-/* Kapitel-Reiter (§1–§6) */
+/* Studio Kapitel-Navigation (01–06 + Steckbrief) */
 .nb-chapters{
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
   gap:4px;
-  padding:0 20px;
+  padding:7px 18px;
   border-bottom:1px solid var(--nb-book-border);
   background:var(--nb-book);
-  overflow-x:auto;
-  scrollbar-width:none;
   flex-shrink:0;
 }
-.nb-chapters::-webkit-scrollbar{display:none}
 .nb-ch-btn{
   all:unset;
   cursor:pointer;
   position:relative;
-  padding:10px 10px 9px;
-  font-size:12.5px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:5px 9px;
+  border-radius:9px;
+  font-size:11.5px;
   font-weight:600;
   color:var(--muted);
   white-space:nowrap;
-  border-bottom:2px solid transparent;
-  margin-bottom:-1px;
-  transition:color .12s;
+  border:1px solid transparent;
+  transition:color .12s,background .12s,border-color .12s;
 }
-.nb-ch-btn:hover{color:var(--text)}
+.nb-ch-btn:hover{
+  color:var(--text);
+  background:var(--nb-book-2);
+}
 .nb-ch-btn.active{
   color:var(--brand);
-  border-bottom-color:var(--brand);
+  background:var(--brand-weak);
+  border-color:color-mix(in srgb,var(--brand) 38%,transparent);
 }
 .nb-ch-nr{
   font-family:var(--font-mono);
-  font-size:11px;
-  opacity:.72;
-  margin-right:4px;
+  font-size:10.5px;
+  font-weight:700;
+  padding:1px 5px;
+  border-radius:5px;
+  background:var(--nb-book-2);
+  color:var(--muted);
+}
+.nb-ch-btn.active .nb-ch-nr{
+  background:var(--brand);
+  color:var(--on-brand);
 }
 
-/* Buch-Inhaltsbereich (hostet echte Fachpanels nahtlos im Editorial-Stil!) */
+/* 2-stufiger horizontaler Studio Pill-Navigator (#nb-subnav) */
+.nb-subnav{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding:9px 18px;
+  border-bottom:1px solid var(--nb-book-border);
+  background:var(--nb-book-2);
+  flex-shrink:0;
+}
+.nb-subnav[hidden]{display:none!important}
+.nb-sub-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.nb-pill-cat{
+  all:unset;
+  cursor:pointer;
+  padding:5px 11px;
+  border-radius:8px;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+  background:var(--nb-book);
+  border:1px solid var(--nb-book-border);
+  white-space:nowrap;
+  transition:all .12s;
+}
+.nb-pill-cat:hover{border-color:var(--brand);color:var(--text)}
+.nb-pill-cat.active{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:var(--on-brand);
+}
+.nb-pill-topic{
+  all:unset;
+  cursor:pointer;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  background:var(--nb-book);
+  border:1px solid var(--nb-book-border);
+  white-space:nowrap;
+  transition:all .12s;
+}
+.nb-pill-topic:hover{border-color:var(--accent);color:var(--text)}
+.nb-pill-topic.active{
+  background:var(--ok-bg);
+  border-color:var(--accent);
+  color:var(--accent);
+  font-weight:700;
+}
+.nb-pill-topic.nb-pill-action{
+  border-color:color-mix(in srgb,var(--brand) 36%,var(--nb-book-border));
+  color:var(--brand);
+}
+.nb-pill-topic.nb-pill-action:hover{
+  background:var(--brand);
+  border-color:var(--brand);
+  color:var(--on-brand);
+}
+
+/* Studio-Inhaltsbereich (#nb-book-body hostet Fachpanels UND angedockte Auswertungen!) */
 .nb-book-body{
   flex:1 1 auto;
   min-height:0;
   overflow-y:auto;
-  padding:16px 24px 28px;
+  padding:16px 22px 28px;
   position:relative;
   background:var(--nb-book);
 }
-/* Eingehängtes #left-panel fließt komplett natürlich im Buch (kein 340px-Kasten mehr!) */
+.nb-book-body.nb-has-center #nb-slot-panel{
+  display:none!important;
+}
+
+/* Angedockte Center-Ansichten direkt im rechten Studio-Fenster */
+body.nb-studio .nb-book-body > :is(#center-gebaeude-view,#center-analyse-view,#center-optimierung-view,#center-vergleich-view,#center-live-view,#center-projekt-view){
+  position:static!important;
+  inset:auto!important;
+  width:100%!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:visible!important;
+  background:transparent!important;
+  z-index:auto!important;
+}
+body.nb-studio .nb-book-body > #center-live-view{
+  min-height:max(540px,calc(100vh - 240px))!important;
+}
+/* Redundante Alt-Zurück-Buttons in Split-Ansichten ausblenden (Karte ist links sichtbar) */
+body.nb-studio[data-nb-layout="split"] :is(#center-gebaeude-view .geb-overview-header button[data-click="setViewMode('karte')"],#center-optimierung-view > div:first-child button[data-click="setViewMode('karte')"],#center-vergleich-view .vergleich-header button[data-click="setViewMode('karte')"]){
+  display:none!important;
+}
+body.nb-studio #ui-seitentitel{
+  margin:0 0 14px!important;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--nb-book-border);
+}
+body.nb-studio #ui-seitentitel .ui-eyebrow{
+  font-family:var(--font-mono);
+  font-size:10.5px;
+  color:var(--brand);
+  letter-spacing:.08em;
+}
+body.nb-studio #ui-seitentitel h1{
+  font-family:var(--nb-serif);
+  font-size:21px;
+  margin-top:2px;
+}
+
+/* Eingehängtes #left-panel fließt komplett natürlich im Studio-Bereich */
 body.nb-studio #nb-slot-panel #left-panel{
   position:static!important;
   inset:auto!important;
@@ -15082,84 +15233,268 @@ body.nb-studio #nb-slot-panel #left-panel.collapsed{
   opacity:1!important;
   pointer-events:auto!important;
 }
-body.nb-studio #nb-slot-panel .ui-lp-kopf{display:none!important}
 body.nb-studio #nb-slot-panel .lp-body{padding:0!important;overflow:visible!important}
 
-/* Aufgaben-Karten & Wärmenetz-Cockpit im warmen Editorial-Stil */
+/* ── 7. Bento-Kacheln, Tech-Karten & Auswertungs-Komponenten ────────── */
+body.nb-studio .ui-gruppe-titel,
+body.nb-studio #lp-erzeuger .lp-section-title{
+  font-family:var(--font-mono);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin:14px 0 8px;
+}
+body.nb-studio .nb-bento-group{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+body.nb-studio .nb-bento-group > :not(.ui-aufgabe){
+  grid-column:1 / -1;
+}
+body.nb-studio .nb-bento-group > .ui-aufgabe{
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:flex-start;
+  gap:8px;
+  padding:13px 14px;
+  min-height:88px;
+  position:relative;
+  border-radius:14px;
+  background:var(--nb-book-2);
+  border:1px solid var(--nb-book-border);
+}
+body.nb-studio .nb-bento-group > .ui-aufgabe > svg.ui-i:first-child{
+  width:28px;
+  height:28px;
+  padding:5px;
+  border-radius:8px;
+  background:var(--nb-book);
+  border:1px solid var(--nb-book-border);
+  color:var(--brand);
+}
+body.nb-studio .nb-bento-group > .ui-aufgabe > svg.ui-i-sm{
+  position:absolute;
+  top:13px;
+  right:12px;
+  opacity:.45;
+}
+body.nb-studio .nb-bento-group > .ui-aufgabe > span{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+}
+.nb-bento-tag{
+  font-style:normal;
+  font-family:var(--font-mono);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--brand);
+  margin-bottom:2px;
+}
+
 body.nb-studio .ui-aufgabe{
   background:var(--nb-book-2);
   border:1px solid var(--nb-book-border);
-  border-radius:12px;
+  border-radius:13px;
   box-shadow:none;
   padding:11px 14px;
+  transition:border-color .14s,background .14s,transform .12s;
 }
 body.nb-studio .ui-aufgabe:hover{
   background:var(--brand-weak);
   border-color:var(--brand);
+  transform:translateY(-1px);
 }
+
+/* Chapter 02: Studio Wärmenetz-Cockpit */
 body.nb-studio .ek-netz-cockpit{
   background:var(--nb-book-2);
   border:1px solid var(--nb-book-border);
-  border-radius:14px;
-  padding:14px;
+  border-radius:16px;
+  padding:15px;
 }
 body.nb-studio .ek-nc-zentrale,
 body.nb-studio .ek-nc-gen-btn,
 body.nb-studio .ek-nc-kpi{
   background:var(--nb-book);
   border-color:var(--nb-book-border);
+  border-radius:12px;
+}
+body.nb-studio .ek-nc-gen-btn.primaer{
+  border-color:var(--brand);
+  background:color-mix(in srgb,var(--brand) 9%,var(--nb-book));
 }
 
-/* Seiten-Ansichten (Auswertung, Gutachten, Projekt, Gebäudetabelle) sauber über die rechte Hälfte oder Vollbild */
-body.nb-studio[data-ui-layout="nav"] .ui-seitennav{
-  position:fixed!important;
-  top:48px!important;
-  bottom:0!important;
-  left:0!important;
-  width:230px!important;
-  z-index:700!important;
-  background:var(--nb-book)!important;
-  border-right:1px solid var(--nb-book-border)!important;
+/* Chapter 03: Studio Feature-Banner & Technologie-Karten */
+body.nb-studio #lp-erzeuger .ez-einstieg{
+  background:linear-gradient(135deg,var(--brand),var(--accent))!important;
+  color:#fff!important;
+  border:0!important;
+  border-radius:14px!important;
+  padding:14px 16px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  text-align:left!important;
+  box-shadow:0 8px 22px rgba(201,106,11,0.22)!important;
 }
-body.nb-studio[data-ui-layout="nav"] :is(#center-analyse-view,#center-optimierung-view,#center-vergleich-view,#center-gebaeude-view,#center-live-view){
-  position:fixed!important;
-  top:48px!important;
-  left:230px!important;
-  right:0!important;
-  bottom:0!important;
-  z-index:690!important;
-  background:var(--nb-book)!important;
+body.nb-studio #lp-erzeuger .nb-ez-cta{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
 }
-body.nb-studio[data-ui-layout="seite"] #center-projekt-view{
-  position:fixed!important;
-  top:48px!important;
-  left:0!important;
-  right:0!important;
-  bottom:0!important;
-  z-index:690!important;
-  background:var(--nb-book)!important;
+body.nb-studio #lp-erzeuger .nb-ez-cta strong{
+  font-size:13.5px;
+  font-weight:700;
 }
-/* Im Vollbild-Buch-Modus (Auswertung/Gutachten/Projekt) bleibt die Notebook-Topbar oben fixiert als Rückweg! */
-body.nb-studio[data-nb-layout="book"] .nb-book-bar{
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:750;
+body.nb-studio #lp-erzeuger .nb-ez-cta small{
+  font-size:11.5px;
+  opacity:.9;
+  font-weight:400;
 }
-body.nb-studio[data-nb-layout="book"] .nb-masthead{margin-top:48px}
-/* Im Bestand-Tabellenmodus */
-body.nb-studio.ui-schritt-bestand #center-gebaeude-view{
-  position:fixed!important;
-  top:48px!important;
-  left:0!important;
-  right:0!important;
-  bottom:0!important;
-  z-index:690!important;
-  background:var(--nb-book)!important;
+body.nb-studio #lp-erzeuger .nb-ez-arrow{
+  font-size:18px;
+  font-weight:700;
+  opacity:.9;
+}
+body.nb-studio #lp-erzeuger .lp-tool-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+body.nb-studio #lp-erzeuger .lp-tool-btn.nb-tech-card{
+  display:flex!important;
+  flex-direction:column-reverse!important;
+  align-items:flex-start!important;
+  justify-content:center!important;
+  gap:2px!important;
+  padding:11px 13px!important;
+  border-radius:13px!important;
+  border:1px solid var(--nb-book-border)!important;
+  border-top:3px solid var(--brand)!important;
+  background:var(--nb-book-2)!important;
+  color:var(--text)!important;
+  text-align:left!important;
+  min-height:60px;
+  transition:border-color .14s,background .14s,transform .12s;
+}
+body.nb-studio #lp-erzeuger .lp-tool-btn.nb-tech-card:hover{
+  background:var(--brand-weak)!important;
+  border-color:var(--brand)!important;
+  transform:translateY(-1px);
+}
+body.nb-studio #lp-erzeuger .lp-tool-btn.nb-tech-card.active,
+body.nb-studio #lp-erzeuger .lp-tool-btn.nb-tech-card.ek-expert-aktiv{
+  background:var(--ok-bg)!important;
+  border-color:var(--accent)!important;
+  border-top-color:var(--accent)!important;
+}
+body.nb-studio .nb-tech-title{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--text);
+  line-height:1.25;
+}
+body.nb-studio .nb-tech-cat{
+  font-family:var(--font-mono);
+  font-size:9.5px;
+  font-weight:700;
+  letter-spacing:.07em;
+  color:var(--brand);
+  text-transform:uppercase;
 }
 
-/* On-Demand Gebäude-Inspektor (#sidebar / .ui-rechts) als schlankes Slide-Over rechts */
+/* Chapter 05: Auswertung Telemetry-Karten & Analyse-Karten */
+body.nb-studio .av-kpi-kopf{
+  background:var(--nb-book-2)!important;
+  border:1px solid var(--nb-book-border)!important;
+  border-radius:12px!important;
+  padding:10px 14px!important;
+  margin-bottom:14px!important;
+}
+body.nb-studio .av-kpi-gruppe-kopf{
+  margin-bottom:8px;
+}
+body.nb-studio .av-kpi-gruppe-kopf b{
+  font-family:var(--font-mono);
+  font-size:11px;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+body.nb-studio .av-kpi-stand{
+  border-radius:999px!important;
+  padding:2px 9px!important;
+  font-size:10.5px!important;
+}
+body.nb-studio .analyse-kpi{
+  background:var(--nb-book-2)!important;
+  border:1px solid var(--nb-book-border)!important;
+  border-radius:14px!important;
+  padding:14px 14px 12px!important;
+  overflow:hidden;
+}
+body.nb-studio .analyse-kpi::before{
+  left:14px!important;
+  right:14px!important;
+  top:0!important;
+  bottom:auto!important;
+  width:auto!important;
+  height:3px!important;
+  border-radius:0 0 3px 3px!important;
+}
+body.nb-studio .analyse-kpi-val{
+  font-family:var(--nb-serif)!important;
+  font-size:23px!important;
+  font-weight:700!important;
+}
+body.nb-studio .av-kpi-sprung{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--brand) 36%,transparent)!important;
+  background:var(--brand-weak);
+  color:var(--brand)!important;
+  font-size:10.5px;
+  text-decoration:none;
+}
+body.nb-studio :is(.analyse-full-card,.wa-karte,.wa-kpi,.wa-box,.wa-spiegel,.wa-hinweis,.ui-karte,#center-optimierung-view .opt-setup > div,.el-status-chip,.ui-ck,.ui-next){
+  background:var(--nb-book-2)!important;
+  border:1px solid var(--nb-book-border)!important;
+  border-radius:14px!important;
+}
+body.nb-studio .wa-kpi b,body.nb-studio .wa-kpi strong{
+  font-family:var(--nb-serif);
+}
+body.nb-studio .el-naechster{
+  border-radius:14px!important;
+}
+body.nb-studio .el-werkzeuge .btn-secondary{
+  border-radius:10px!important;
+}
+body.nb-studio .analyse-sub-tabs{
+  background:var(--nb-book-2)!important;
+  border:1px solid var(--nb-book-border)!important;
+  border-radius:11px!important;
+  padding:4px!important;
+  gap:4px!important;
+}
+body.nb-studio .analyse-sub-tab{
+  border-radius:8px!important;
+}
+body.nb-studio .analyse-sub-tab.active{
+  background:var(--brand)!important;
+  color:var(--on-brand)!important;
+}
+
+/* On-Demand Gebäude-Inspektor (#sidebar / .ui-rechts) als Studio Objekt-Karten */
 body.nb-studio .ui-rechts{
   position:fixed!important;
   top:0!important;
@@ -15167,6 +15502,18 @@ body.nb-studio .ui-rechts{
   bottom:0!important;
   z-index:860!important;
   box-shadow:-12px 0 36px rgba(0,0,0,0.18);
+}
+body.nb-studio:is(.nb-wide-center,[data-ui-layout="seite"],[data-ui-layout="nav"]) .ui-rechts[data-aktiv="fenster"]{
+  z-index:500!important;
+  pointer-events:none!important;
+  opacity:0!important;
+}
+body.nb-studio .float-panel.visible:not(.inline-mode):not(.dragging):not(.im-dock):not(.ui-dialog-fenster){
+  z-index:1650!important;
+  top:48px!important;
+  bottom:0!important;
+  background:var(--nb-book)!important;
+  border-left:1px solid var(--nb-book-border)!important;
 }
 body.nb-studio .ui-rechts:not(.hat-reiter):has(> #sidebar.collapsed){
   width:0!important;
@@ -15176,6 +15523,36 @@ body.nb-studio .ui-rechts:not(.hat-reiter):has(> #sidebar.collapsed){
 body.nb-studio #sidebar{
   background:var(--nb-book)!important;
   border-left:1px solid var(--nb-book-border)!important;
+}
+body.nb-studio #sidebar .sb-tabs{
+  background:var(--nb-book-2);
+  padding:8px 10px;
+  gap:6px;
+  border-bottom:1px solid var(--nb-book-border);
+}
+body.nb-studio #sidebar .sb-tab{
+  border-radius:9px;
+  border:1px solid transparent;
+  font-weight:700;
+}
+body.nb-studio #sidebar .sb-tab.active{
+  background:var(--nb-book);
+  border-color:var(--nb-book-border);
+  color:var(--brand);
+}
+body.nb-studio #sidebar .geb-item{
+  border-radius:12px!important;
+  margin-bottom:6px;
+  border:1px solid var(--nb-book-border)!important;
+  background:var(--nb-book-2)!important;
+}
+body.nb-studio #sidebar .geb-item:hover{
+  border-color:var(--brand)!important;
+}
+body.nb-studio #sidebar .total-card{
+  border-radius:12px;
+  background:var(--nb-book-2);
+  border:1px solid var(--nb-book-border);
 }
 
 /* Menüs aus dem Flight-Deck-Projektbutton sauber positionieren */
@@ -15194,7 +15571,7 @@ body.nb-studio #mehr-menu{
   border-radius:14px!important;
 }
 
-/* ── 7. Interaktive 5-Schritte-Kunden-Demo-Tour ─────────────────────── */
+/* ── 8. Interaktive 5-Schritte-Kunden-Demo-Tour ─────────────────────── */
 .nb-demo-card{
   position:fixed;
   bottom:86px;
@@ -15250,10 +15627,15 @@ body.nb-studio #mehr-menu{
 .nb-demo-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
 .nb-demo-foot-r{display:flex;gap:6px}
 
-/* ── 8. Responsive (0px Overflow von 600 px bis 1920 px) ────────────── */
+/* ── 9. Responsive (0px Overflow von 600 px bis 1920 px) ────────────── */
 @media (max-width:1100px){
-  body.nb-studio[data-nb-layout="split"] #map{flex:1 1 100%!important;width:100%!important}
-  body.nb-studio[data-nb-layout="split"] .nb-book-stage{
+  body.nb-studio[data-nb-layout="split"] #map,
+  body.nb-studio[data-nb-layout="split"].nb-wide-center #map{
+    flex:1 1 100%!important;
+    width:100%!important;
+  }
+  body.nb-studio[data-nb-layout="split"] .nb-book-stage,
+  body.nb-studio[data-nb-layout="split"].nb-wide-center .nb-book-stage{
     position:fixed;
     inset:0;
     width:100%!important;
@@ -15272,11 +15654,12 @@ body.nb-studio #mehr-menu{
     bottom:10px;
     width:auto;
   }
-  .nb-masthead{padding:14px 16px 12px}
-  .nb-book-body{padding:14px 16px 24px}
-  .nb-chapters{padding:0 12px}
-  body.nb-studio[data-ui-layout="nav"] .ui-seitennav{display:none!important}
-  body.nb-studio[data-ui-layout="nav"] :is(#center-analyse-view,#center-optimierung-view,#center-vergleich-view,#center-gebaeude-view,#center-live-view){left:0!important}
+  .nb-masthead{padding:12px 16px 10px}
+  .nb-book-body{padding:12px 16px 24px}
+  .nb-chapters{padding:6px 12px}
+  .nb-subnav{padding:8px 12px}
+  body.nb-studio .nb-bento-group,
+  body.nb-studio #lp-erzeuger .lp-tool-grid{grid-template-columns:1fr}
 }
 </style>
 
@@ -15758,8 +16141,8 @@ if (typeof L !== 'undefined') {
           <div id="ek-netz-cockpit" class="ek-netz-cockpit">
             <div class="ek-nc-topbar">
               <div class="ek-nc-type-pills" role="group" aria-label="Netztyp">
-                <button type="button" id="btn-ek-type-neubau" data-click="setWaermeNetzType(false)" title="Neubaunetz: DN werden für alle Planungsjahre ausgelegt">Neubaunetz</button>
-                <button type="button" id="btn-ek-type-bestand" data-click="setWaermeNetzType(true)" title="Bestandsnetz: DN und Verläufe bleiben fixiert, Überschreitungen markiert">Bestand</button>
+                <button type="button" id="btn-ek-type-neubau" data-click="setWaermeNetzType(false)" title="Neuplanung: Nennweiten (DN) werden für alle Planungsjahre ausgelegt">Neuplanung</button>
+                <button type="button" id="btn-ek-type-bestand" data-click="setWaermeNetzType(true)" title="Bestandstrassen: Nennweiten und Verläufe bleiben fixiert, Überschreitungen markiert">Bestandstrassen</button>
               </div>
               <div class="ek-nc-hist">
                 <button type="button" id="btn-ek-netz-undo" data-click="netzRueckgaengig()" title="Rückgängig (Strg+Z)" disabled>↶</button>
@@ -15768,42 +16151,42 @@ if (typeof L !== 'undefined') {
             </div>
 
             <div class="ek-nc-block">
-              <span class="ek-nc-label">1 · Heizzentrale</span>
+              <span class="ek-nc-label">A · Einspeisepunkt (Zentrale)</span>
               <div class="ek-nc-zentrale">
                 <div class="ek-nc-zentrale-info">
                   <strong id="ek-zentrale-label">Noch nicht gewählt</strong>
-                  <small id="ek-zentrale-sub">Gebäude auf der Karte wählen oder automatisch bestimmen</small>
+                  <small id="ek-zentrale-sub">Einspeisepunkt auf der Karte wählen oder automatisch festlegen</small>
                 </div>
-                <button type="button" class="btn-secondary" id="btn-ek-pick-zentrale" data-click="togglePickZentraleOnMap()" title="Gebäude als Heizzentrale direkt auf der Karte anklicken">Auf Karte wählen</button>
+                <button type="button" class="btn-secondary" id="btn-ek-pick-zentrale" data-click="togglePickZentraleOnMap()" title="Gebäude als Einspeisepunkt direkt auf der Karte anklicken">Standort auf Karte setzen</button>
               </div>
             </div>
 
             <div class="ek-nc-block">
-              <span class="ek-nc-label">2 · Netzentwurf erstellen</span>
+              <span class="ek-nc-label">B · Trassen-Generator</span>
               <div class="ek-nc-gen-grid">
                 <button type="button" class="ek-nc-gen-btn primaer" id="btn-ek-netz-street" data-click="ekSchnellNetz('street')">
-                  <span><strong>Straßenfolgend (Auto)</strong><small>Entlang OSM-Straßen bis zu allen Gebäuden</small></span>
+                  <span><strong>Straßen-Routing (OSM)</strong><small>Folgt automatisch dem Straßenverlauf bis zu den Gebäuden</small></span>
                   <span class="ek-nc-gen-tag">Empfohlen</span>
                 </button>
                 <button type="button" class="ek-nc-gen-btn" id="btn-ek-netz-quick" data-click="ekSchnellNetz('quick')">
-                  <span><strong>Luftlinie / Stern</strong><small>Kürzeste direkte Trassen ohne Straßendaten</small></span>
+                  <span><strong>Direkt-Topologie (Stern)</strong><small>Kürzeste Luftlinien-Verbindung ohne Straßendaten</small></span>
                 </button>
                 <button type="button" class="ek-nc-gen-btn" id="btn-ek-netz-trasse" data-click="ekSchnellNetz('trasse')">
-                  <span><strong>Trasse selbst zeichnen</strong><small>Haupttrasse punktweise auf der Karte ziehen</small></span>
+                  <span><strong>Haupttrasse skizzieren</strong><small>Leitungskorridor frei punktweise auf der Karte ziehen</small></span>
                 </button>
               </div>
               <div class="ek-nc-anschluss-row">
-                <span class="ek-nc-sublabel">Hausanschlüsse</span>
-                <div class="ek-nc-pills" role="group" aria-label="Hausanschluss-Stil">
-                  <button type="button" class="ek-nc-pill" data-ek-struktur="20" data-click="netzStrukturWaehlen(20)">Gebündelt</button>
-                  <button type="button" class="ek-nc-pill" data-ek-struktur="50" data-click="netzStrukturWaehlen(50)">Ausgewogen</button>
-                  <button type="button" class="ek-nc-pill" data-ek-struktur="85" data-click="netzStrukturWaehlen(85)">Einzeln</button>
+                <span class="ek-nc-sublabel">Abzweig-Modus</span>
+                <div class="ek-nc-pills" role="group" aria-label="Abzweig-Charakteristik">
+                  <button type="button" class="ek-nc-pill" data-ek-struktur="20" data-click="netzStrukturWaehlen(20)">Sammelstrang</button>
+                  <button type="button" class="ek-nc-pill" data-ek-struktur="50" data-click="netzStrukturWaehlen(50)">Standard</button>
+                  <button type="button" class="ek-nc-pill" data-ek-struktur="85" data-click="netzStrukturWaehlen(85)">Direktanschluss</button>
                 </div>
               </div>
             </div>
 
             <div class="ek-nc-block" id="ek-netz-cockpit-live" hidden>
-              <span class="ek-nc-label">3 · Aktives Netz &amp; Bearbeiten</span>
+              <span class="ek-nc-label">C · Netz-Telemetrie &amp; Korrektur</span>
               <div class="ek-nc-kpis">
                 <div class="ek-nc-kpi"><strong id="ek-nk-laenge">—</strong><span>Trassenlänge</span></div>
                 <div class="ek-nc-kpi"><strong id="ek-nk-anschluesse">—</strong><span>Anschlüsse</span></div>
@@ -15817,15 +16200,15 @@ if (typeof L !== 'undefined') {
                 <button type="button" class="ek-nc-pill" data-ek-color="wld" data-click="setNetzColorMode('wld')">WLD</button>
               </div>
               <div class="ek-nc-tools">
-                <button type="button" class="btn-secondary" id="btn-ek-netz-rewire" data-click="toggleNetzRewireMode()">Anschlüsse umhängen</button>
-                <button type="button" class="btn-secondary" id="btn-ek-netz-edit" data-click="toggleNetzEditMode()">Verlauf ziehen</button>
-                <button type="button" class="btn-secondary" id="btn-ek-netz-clean" data-click="netzAufraeumen()">Aufräumen</button>
-                <button type="button" class="btn-secondary btn-danger" id="btn-ek-netz-clear" data-click="confirmClearNetz()">Verwerfen</button>
+                <button type="button" class="btn-secondary" id="btn-ek-netz-rewire" data-click="toggleNetzRewireMode()">Abzweige umlegen</button>
+                <button type="button" class="btn-secondary" id="btn-ek-netz-edit" data-click="toggleNetzEditMode()">Trasse verformen</button>
+                <button type="button" class="btn-secondary" id="btn-ek-netz-clean" data-click="netzAufraeumen()">Topologie glätten</button>
+                <button type="button" class="btn-secondary btn-danger" id="btn-ek-netz-clear" data-click="confirmClearNetz()">Netz zurücksetzen</button>
               </div>
             </div>
 
             <button type="button" class="ek-nc-details-toggle" id="btn-ek-netz-details" data-click="ekNetzDetailsToggle()">
-              <span>Detail-Schritte, Hydraulik &amp; Netzeinstellungen</span>
+              <span>Hydraulik-Details &amp; Rohrparameter</span>
               <svg class="ui-i ui-i-sm"><use href="#ui-i-down"/></svg>
             </button>
           </div>
@@ -19437,7 +19820,7 @@ Turnhalle;Öffentlich;1982;A;850</div>
   if (v.indexOf('__') === 0) v = 'dev';            // ungebaut → Platzhalter steht noch
   var d = '2026-12-16';
   if (d.indexOf('__') === 0) d = '';
-  var c = '7044706';
+  var c = '65a662b';
   if (c.indexOf('__') === 0) c = '';
   window.APP_VERSION = v;
   window.APP_BUILD_DATE = d;
@@ -261791,7 +262174,7 @@ html.ne-offen{overflow:hidden}
 
   // ══════════════════════════════════════════════════════════════════════
   // 80-notebook-shell.js — Isolierte „Karosserie“: Energy Flight-Deck ×
-  // Living Concept Notebook (54/46-Split).
+  // Living Concept Notebook (54/46 bzw. 42/58-Split).
   // Spricht ausschließlich über bestehende Motor-APIs & DOM-IDs;
   // alle Rechen- und Fachmodule bleiben unverändert (siehe SYNC_BOUNDARY.md).
   // ══════════════════════════════════════════════════════════════════════
@@ -261800,7 +262183,12 @@ html.ne-offen{overflow:hidden}
   let _nbBasemapMode = 'studio'; // 'studio' | 'osm' | 'satellit'
   let _nbSimTimer = null;
   let _nbSyncTimer = null;
-  let _nbPreferredMapLayout = 'split'; // merkt sich split vs flight bei Seitenwechsel
+  let _nbPreferredMapLayout = 'split';
+  let _nbManualBook = false;
+  let _nbStudioTopoTile = null;
+  let _nbAuswCat = null; // 'cockpit' | 'waerme' | 'strom' | 'szenarien'
+  let _nbLastSubnavSig = '';
+  let _nbLastWideCenter = null;
 
   function _isDark() {
     return document.documentElement.dataset.theme === 'dark';
@@ -261818,11 +262206,23 @@ html.ne-offen{overflow:hidden}
       .replace(/"/g, '&quot;');
   }
 
-  // ── 1. Ruhige Architektur-Kartenoptik (API-frei auf OSM + Studio-Filter) ──
+  // ── 1. Farbenfrohe Topografie-/Architekturkarte (API-frei) ─────────────
+  function _getStudioTopoTile() {
+    if (_nbStudioTopoTile || typeof window === 'undefined' || !window.L) return _nbStudioTopoTile;
+    _nbStudioTopoTile = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: '&copy; Esri &middot; OpenStreetMap',
+        maxZoom: 19,
+      },
+    );
+    return _nbStudioTopoTile;
+  }
+
   function _clearBaseTiles() {
     const m = window.map;
     if (!m) return;
-    for (const t of [window.osmTile, window.esriTile]) {
+    for (const t of [window.osmTile, window.esriTile, _nbStudioTopoTile]) {
       if (t && m.hasLayer(t)) m.removeLayer(t);
     }
   }
@@ -261841,7 +262241,10 @@ html.ne-offen{overflow:hidden}
       if (window.osmTile) window.osmTile.addTo(m);
       document.body.classList.remove('nb-sat-active', 'nb-basemap-studio');
     } else {
-      if (window.osmTile) window.osmTile.addTo(m);
+      // Im Hellmodus Esri World Topo (klare Architekturfarben ohne Icon-Rauschen),
+      // im Dunkelmodus OSM mit farb-erhaltendem Slate-Invert-Filter.
+      const tile = !_isDark() ? (_getStudioTopoTile() || window.osmTile) : window.osmTile;
+      if (tile) tile.addTo(m);
       document.body.classList.remove('nb-sat-active');
       document.body.classList.add('nb-basemap-studio');
     }
@@ -261877,14 +262280,15 @@ html.ne-offen{overflow:hidden}
   function nbSetLayout(mode) {
     const valid = mode === 'flight' || mode === 'book' ? mode : 'split';
     if (valid === 'split' || valid === 'flight') _nbPreferredMapLayout = valid;
+    _nbManualBook = valid === 'book';
     document.body.dataset.nbLayout = valid;
 
-    // Bei Wechsel zurück in Karten-Layout sicherstellen, dass wir auf einer Kartenansicht stehen
-    if ((valid === 'split' || valid === 'flight') && document.body.dataset.uiLayout !== 'karte') {
+    // Bei Wechsel auf 100%-Flight-Deck sicherstellen, dass Karte sichtbar wird
+    if (valid === 'flight' && document.body.dataset.uiLayout !== 'karte') {
       window.uiSchritt?.('bestand');
     }
 
-    // Bei split auf Desktop sicherstellen, dass das linke Fachpanel sichtbar (nicht eingeklappt) ist
+    // Bei split auf Desktop sicherstellen, dass das linke Fachpanel nicht collapsed ist
     if (valid === 'split' && !_isCompact()) {
       const lp = document.getElementById('left-panel');
       if (lp?.classList.contains('collapsed')) window.toggleLeftPanel?.();
@@ -261893,7 +262297,7 @@ html.ne-offen{overflow:hidden}
     const fullBtn = document.getElementById('nb-btn-full');
     if (fullBtn) {
       fullBtn.textContent = valid === 'book' ? '◧ Split' : '⤢ Groß';
-      fullBtn.title = valid === 'book' ? 'Zurück zur 50/50 Split-Ansicht mit Karte' : 'Konzeptbuch auf volle Breite vergrößern';
+      fullBtn.title = valid === 'book' ? 'Zurück zur Split-Ansicht mit Live-Karte' : 'Studio-Arbeitsbereich auf volle Breite vergrößern';
     }
 
     setTimeout(() => { window.map?.invalidateSize(); }, 260);
@@ -261904,15 +262308,109 @@ html.ne-offen{overflow:hidden}
   function nbToggleBookFull() {
     const cur = document.body.dataset.nbLayout || 'split';
     if (cur === 'book') {
-      if (document.body.dataset.uiLayout !== 'karte') {
-        window.uiSchritt?.('planung', { sparte: 'waerme' });
-      }
-      return nbSetLayout(_isCompact() ? 'flight' : 'split');
+      _nbManualBook = false;
+      return nbSetLayout('split');
     }
     return nbSetLayout('book');
   }
 
-  // ── 3. Kapitel-Steuerung im Living Concept Notebook ────────────────────
+  // ── 3. Kapitel- & Studio-Subnavigation ─────────────────────────────────
+  const _AUSW_KAT = [
+    { id: 'cockpit', label: 'Gesamt-Cockpit', defaultKey: 'uebersicht' },
+    { id: 'waerme', label: 'Wärmesystem', defaultKey: 'wa-ergebnis' },
+    { id: 'strom', label: 'Strom & Solar', defaultKey: 'strom' },
+    { id: 'szenarien', label: 'Szenarien & Kosten', defaultKey: 'wirtschaft' },
+  ];
+
+  const _AUSW_THEMEN = {
+    cockpit: [
+      { key: 'uebersicht', label: 'Kennzahlen-Cockpit' },
+      { key: 'wa-ergebnis', label: 'System-Steckbrief' },
+      { key: 'wa-plausi', label: 'Daten-Check' },
+    ],
+    waerme: [
+      { key: 'wa-ergebnis', label: 'System-Steckbrief' },
+      { key: 'wa-bedarf', label: 'Wärmebedarf' },
+      { key: 'wa-erzeugung', label: 'Erzeuger-Einsatz' },
+      { key: 'wa-netz', label: 'Netz-Hydraulik' },
+      { key: 'wa-kosten', label: 'Wärmepreis (WGK)' },
+      { key: 'v:optimierung', label: 'Auto-Dimensionierung' },
+      { key: 'wa-plausi', label: 'Daten-Check' },
+      { key: 'wa-pfad', label: 'Ausbaupfad', expert: true },
+      { key: 'wa-lastgang', label: 'Jahres-Lastgang', expert: true },
+      { key: 'wa-waermepumpen', label: 'WP-Kennlinien', expert: true },
+      { key: 'wa-speicher', label: 'Pufferspeicher', expert: true },
+    ],
+    strom: [
+      { key: 'strom', label: 'Stromnetz-Bilanz' },
+      { key: 'pva', label: 'Solar-Ertrag' },
+      { key: 'nap', label: 'Netzverknüpfung' },
+      { key: 'netzanschluss', label: 'Trafo & Klemme' },
+      { key: 'ergebnisblatt', label: 'Kennblatt Strom' },
+      { key: 'kna', label: 'Anschluss-Kapazität', expert: true },
+      { key: 'regelung', label: 'Wirkleistungs-Regelung', expert: true },
+      { key: 'erzeugungspotenzial', label: 'Freiflächen-Potenzial', expert: true },
+      { key: 'massnahmen-editor', label: 'Netzausbau-Maßnahmen', expert: true },
+    ],
+    szenarien: [
+      { key: 'wirtschaft', label: 'Wirtschaftlichkeit' },
+      { key: 'emissionen', label: 'CO₂ & Primärenergie' },
+      { key: 'potenziale', label: 'Effizienz-Hebel' },
+      { key: 'v:vergleich', label: 'Szenarien-Matrix' },
+      { key: 'v:gebaeude', label: 'Objekt-Auswertung' },
+      { key: 'v:live', label: '8760h-Simulator' },
+      { key: 'versorgungssicherheit', label: 'Resilienz-Check', expert: true },
+      { key: 'ausbauplaner', label: 'Bauabschnitte', expert: true },
+    ],
+  };
+
+  const _BERICHT_VIEWS = [
+    { key: 'ggrafik', label: 'Konzept-Exposé (Dokument)' },
+    { key: 'liegenschaftsbilder', label: 'Objekt- & Bestandsfotos' },
+  ];
+
+  const _BERICHT_EXPORTE = [
+    { key: 'a:bericht', label: 'PDF-Konzeptbericht' },
+    { key: 'a:massnahmen', label: 'Maßnahmen-PDF' },
+    { key: 'f:steckbriefe', label: 'Investitions-Plan' },
+    { key: 'a:digest', label: 'Kennzahlen-Digest (MD)' },
+    { key: 'a:dispatch', label: 'Einsatzplan (.csv)' },
+    { key: 'a:gebcsv', label: 'Gebäudematrix (.csv)' },
+  ];
+
+  const _STROM_REITER = [
+    { id: 'netz', label: 'Topologie & Kabel' },
+    { id: 'verbrauch', label: 'Lastprofil' },
+    { id: 'pv', label: 'Solar-Dächer' },
+    { id: 'erzeugung', label: 'Einspeiser' },
+    { id: 'berechnen', label: 'Lastfluss-Check' },
+    { id: 'pruefen', label: 'Engpass-Diagnose' },
+  ];
+
+  function _kategorieFuerKey(key) {
+    if (!key || key === 'uebersicht') return 'cockpit';
+    for (const cat of ['waerme', 'strom', 'szenarien']) {
+      if (_AUSW_THEMEN[cat].some(t => t.key === key)) return cat;
+    }
+    return 'cockpit';
+  }
+
+  function _isElementDisplayed(el) {
+    if (!el) return false;
+    if (el.id === 'center-projekt-view') return !el.hidden;
+    return !!el.style.display && el.style.display !== 'none';
+  }
+
+  function _aktAnalyseKey() {
+    if (_isElementDisplayed(document.getElementById('center-optimierung-view'))) return 'v:optimierung';
+    if (_isElementDisplayed(document.getElementById('center-vergleich-view'))) return 'v:vergleich';
+    if (_isElementDisplayed(document.getElementById('center-live-view'))) return 'v:live';
+    if (_isElementDisplayed(document.getElementById('center-gebaeude-view'))) return 'v:gebaeude';
+    const raw = window.analyseAbschnitt?.() || window.uiOrt?.()?.abschnitt || 'uebersicht';
+    if (raw === 'waerme') return 'wa-ergebnis';
+    return raw;
+  }
+
   function nbSetChapter(ch) {
     const lp = document.getElementById('left-panel');
     if (['bestand', 'netz', 'erzeuger', 'strom'].includes(ch)) {
@@ -261931,20 +262429,51 @@ html.ne-offen{overflow:hidden}
       nbSetLayout('split');
     } else if (ch === 'bilanz') {
       window.uiSchritt?.('auswertung');
-      nbSetLayout('book');
+      if (!_nbManualBook) nbSetLayout('split');
     } else if (ch === 'bericht') {
       window.uiSchritt?.('gutachten');
-      nbSetLayout('book');
+      if (!_nbManualBook) nbSetLayout('split');
     } else if (ch === 'projekt') {
       window.uiSchritt?.('projekt');
-      nbSetLayout('book');
+      if (!_nbManualBook) nbSetLayout('split');
     }
+    nbSyncLive();
+  }
+
+  function nbSetAuswCat(catId) {
+    const cat = _AUSW_KAT.find(c => c.id === catId) || _AUSW_KAT[0];
+    _nbAuswCat = cat.id;
+    const curKey = _aktAnalyseKey();
+    const inCat = (_AUSW_THEMEN[cat.id] || []).some(t => t.key === curKey);
+    if (!inCat) {
+      window.uiGeheZu?.('auswertung', cat.defaultKey);
+    }
+    _nbLastSubnavSig = '';
+    nbSyncLive();
+  }
+
+  function nbGoSection(schritt, key) {
+    if (schritt === 'auswertung') {
+      _nbAuswCat = _kategorieFuerKey(key);
+    }
+    window.uiGeheZu?.(schritt, key);
+    if (!_nbManualBook) {
+      document.body.dataset.nbLayout = 'split';
+    }
+    _nbLastSubnavSig = '';
+    nbSyncLive();
+  }
+
+  function nbSetElTab(id) {
+    window.elTab?.(id);
+    _nbLastSubnavSig = '';
     nbSyncLive();
   }
 
   function nbToggleExpert() {
     const next = document.body.dataset.ekMode === 'expert' ? 'standard' : 'expert';
     window.setEkModus?.(next);
+    _nbLastSubnavSig = '';
     nbSyncLive();
     return next;
   }
@@ -261985,7 +262514,357 @@ html.ne-offen{overflow:hidden}
     }
   }
 
-  // ── 5. Live-Synchronisation (Energie-Ring, Konzeptbuch-Text, Kapitel) ──
+  // ── 5. Studio-Panel-Transformationen (Bento, Labels, Technology Cards) ──
+  function _setAufgabeText(el, tag, title, desc) {
+    if (!el) return;
+    const span = el.querySelector(':scope > span');
+    if (!span) return;
+    const b = span.querySelector('b');
+    if (b && title) b.textContent = title;
+    if (desc != null) {
+      const sm = span.querySelector('small');
+      if (sm && !sm.id) sm.textContent = desc;
+    }
+    if (tag) {
+      let badge = span.querySelector('.nb-bento-tag');
+      if (!badge) {
+        badge = document.createElement('em');
+        badge.className = 'nb-bento-tag';
+        span.prepend(badge);
+      }
+      badge.textContent = tag;
+    }
+  }
+
+  function _enhanceGebietPanel() {
+    const host = document.getElementById('lp-gebiet');
+    if (!host || host.dataset.nbEnhanced === '1') return;
+    host.dataset.nbEnhanced = '1';
+
+    const titelMap = {
+      Gebiet: 'A · Abgrenzung & Bereich',
+      Gebäude: 'B · Gebäudebestand & Geometrien',
+      Umgebung: 'C · Verschattung & Umfeld',
+      Grundlagen: 'D · Berechnungsparameter',
+    };
+    host.querySelectorAll('.ui-gruppe').forEach(grp => {
+      const t = grp.querySelector('.ui-gruppe-titel');
+      if (t) {
+        const orig = t.textContent.trim();
+        if (titelMap[orig]) t.textContent = titelMap[orig];
+      }
+      if (grp.querySelectorAll(':scope > .ui-aufgabe').length >= 2) {
+        grp.classList.add('nb-bento-group');
+      }
+    });
+
+    _setAufgabeText(
+      document.getElementById('btn-draw-area-main'),
+      'KARTE',
+      'Quartiersgrenze abstecken',
+      'Suchbereich direkt auf der Karte einzeichnen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-overlay-main'),
+      'PLAN-OVERLAY',
+      'Bestandsplan hinterlegen',
+      'PDF oder Grafik maßstabsgetreu einpassen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-quartier-herausloesen'),
+      'TEILKONZEPT',
+      'Teilquartier auskoppeln',
+      'Bauabschnitt als separates Konzept abtrennen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-osm-import'),
+      'OPENSTREETMAP',
+      'Kartendaten abrufen (OSM)',
+      'Gebäudehüllen, Geschosse & Nutzung automatisch holen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-gebliste-import-main'),
+      'EXCEL / KI',
+      'Tabellen- & KI-Import',
+      'CSV/XLSX-Bestandsliste einlesen & zuordnen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-grundriss-pruefen'),
+      'QUALITÄT',
+      'Geometrie-Konflikte prüfen',
+      'Doppelerfassungen und Überschneidungen bereinigen',
+    );
+    _setAufgabeText(
+      host.querySelector('button[data-click="uiGebaeudetabelle()"]'),
+      'TABELLE',
+      'Objekt-Matrix öffnen',
+      'Alle Gebäude prüfen, sortieren & gemeinsam editieren',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-baeume'),
+      'UMFELD',
+      'Baum- & Schattenkataster',
+      null,
+    );
+    _setAufgabeText(
+      document.getElementById('btn-strom-grundlagen'),
+      'STROM & TARIFE',
+      'Tarife & Netzanschluss',
+      'Strompreise, Messjahre & Lastgang-Basis',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-grundlagen'),
+      'KLIMA & THERMIK',
+      'Klima & Wärmeparameter',
+      'DWD-Wetterstation, Lastprofil & Zieltemperaturen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-kennwerte'),
+      'BILANZ-FAKTOREN',
+      'Emissions- & Bilanzfaktoren',
+      'CO₂-, Primärenergie- und Vollbenutzungsstunden',
+    );
+  }
+
+  function _enhanceErzeugerPanel() {
+    const host = document.getElementById('lp-erzeuger');
+    if (!host || host.dataset.nbEnhanced === '1') return;
+    host.dataset.nbEnhanced = '1';
+
+    const ezBtn = host.querySelector('.ez-einstieg');
+    if (ezBtn) {
+      ezBtn.innerHTML = '<span class="nb-ez-cta"><strong>System-Schaltbild &amp; Baukasten öffnen</strong><small>Hydraulik, Temperaturniveaus &amp; Anlagenkombination im Systemblatt</small></span><span class="nb-ez-arrow">→</span>';
+    }
+
+    const secMap = {
+      Wärmeerzeugung: 'A · Wärmeerzeuger & Grundlast',
+      Stromerzeugung: 'B · Solar-Dächer & Eigenerzeugung',
+      Speicher: 'C · Puffer- & Energiespeicher',
+      'Kälteversorgung ?': 'D · Kälte- & Sektor-Kopplung',
+    };
+    host.querySelectorAll('.lp-section-title').forEach(el => {
+      const raw = el.textContent.replace(/\s+/g, ' ').trim();
+      if (secMap[raw]) el.textContent = secMap[raw];
+      else if (raw.startsWith('Merit-Order')) {
+        const tip = el.querySelector('.htip');
+        el.textContent = 'E · Einsatz-Priorität (Fahrplan-Rangfolge) ';
+        if (tip) el.appendChild(tip);
+      }
+    });
+
+    const techCards = [
+      ['toggleLwWpPanel()', 'WÄRMEPUMPE', 'Außenluft-Wärmepumpe'],
+      ['toggleFliessgewaesserPanel()', 'WÄRMEPUMPE', 'Fluss- & Gewässer-WP'],
+      ['toggleGeoPanel()', 'GEOTHERMIE', 'Erdwärme-Sondenfeld'],
+      ['openEisspeicherWp()', 'QUELLE', 'Eisspeicher + Absorber'],
+      ['toggleGasKesselPanel()', 'BRENNWERT', 'Gas-Brennwertkessel'],
+      ['toggleHeizoelPanel()', 'BESTAND', 'Öl-Kesselanlage'],
+      ['togglePelletsPanel()', 'BIOMASSE', 'Pellet-Heizkessel'],
+      ['toggleHhsPanel()', 'BIOMASSE', 'Hackschnitzel-Anlage'],
+      ['toggleFernwaermePanel()', 'ÜBERGABE', 'Fremdwärme-Übergabe'],
+      ['toggleStromkesselPanel()', 'POWER-TO-HEAT', 'Elektroden- / Heizstab'],
+      ['toggleBhkwPanel()', 'KWK', 'Blockheizkraftwerk'],
+      ['toggleSolarthermiePanel()', 'SOLARTHERMIE', 'Solarkollektorfeld'],
+      ['toggleThermSpeicherPanel()', 'THERMISCH', 'Pufferspeicher (Wärme)'],
+      ['toggleBatteriePanel()', 'ELEKTRISCH', 'Großspeicher (Batterie)'],
+      ['toggleKaeltePanel()', 'KÜHLUNG', 'Kälte & Reversible WP'],
+    ];
+    for (const [clickFn, cat, title] of techCards) {
+      const btn = host.querySelector(`button[data-click="${clickFn}"]`);
+      if (btn) {
+        btn.classList.add('nb-tech-card');
+        btn.innerHTML = `<span class="nb-tech-title">${title}</span><small class="nb-tech-cat">${cat}</small>`;
+      }
+    }
+
+    _setAufgabeText(
+      document.getElementById('btn-pv-modus-toggle'),
+      'PHOTOVOLTAIK',
+      'Solar-Dachflächen belegen (PV)',
+      'Dächer, Freiflächen & pauschale PV automatisch in Bilanz',
+    );
+  }
+
+  function _enhanceElektroPanel() {
+    const host = document.getElementById('lp-elektro');
+    if (!host || !host.firstElementChild || host.dataset.nbEnhanced === '1') return;
+    host.dataset.nbEnhanced = '1';
+
+    const grpMap = {
+      Schnellstart: 'A · Schnell-Topologie & Stationen',
+      '1 · Trassen': 'B · Kabelkorridore & Straßen',
+      '2 · Komponenten': 'C · Betriebsmittel platzieren',
+      '3 · Kabel': 'D · Leitungsverbindungen',
+      'Karte einfärben nach': 'E · Netz-Telemetrie auf Karte',
+    };
+    host.querySelectorAll('.ui-gruppe').forEach(grp => {
+      const t = grp.querySelector('.ui-gruppe-titel');
+      if (t) {
+        const orig = t.textContent.trim();
+        if (grpMap[orig]) t.textContent = grpMap[orig];
+      }
+      if (grp.querySelectorAll(':scope > .ui-aufgabe').length >= 2) {
+        grp.classList.add('nb-bento-group');
+      }
+    });
+
+    _setAufgabeText(
+      host.querySelector('button[data-click="showAutoNetzDialog()"]'),
+      'AUTO-ROUTING',
+      'Stromnetz-Topologie generieren',
+      'Trafos, Verteiler & Zuleitungen automatisch routen',
+    );
+    _setAufgabeText(
+      host.querySelector('button[data-click="removeAutoNetz()"]'),
+      'BEREINIGEN',
+      'Auto-Topologie zurücksetzen',
+      'Automatisch erzeugte Kabel & KVS entfernen',
+    );
+    _setAufgabeText(
+      host.querySelector('button[data-click="showKompaktstationDialog()"]'),
+      'KOMPAKTSTATION',
+      'Netzstation / Trafo platzieren',
+      'Vorkonfigurierte Stationen direkt auf Karte setzen',
+    );
+    _setAufgabeText(
+      document.getElementById('btn-pd-toggle'),
+      'BESTANDSPLAN',
+      'Schaltplan (PDF/Bild) digitalisieren',
+      'Plan einlesen & Knoten interaktiv verknüpfen',
+    );
+
+    const calcBtn = host.querySelector('button[data-click="elCalcAssets()"]');
+    if (calcBtn) {
+      calcBtn.innerHTML = '<svg class="ui-i"><use href="#ui-i-play"/></svg>Lastfluss &amp; Auslastung simulieren';
+    }
+  }
+
+  function _syncDynamicStudioCopy() {
+    const nxtBtn = document.querySelector('#el-naechster button[data-click*="elCalcAssets"]');
+    if (nxtBtn && nxtBtn.textContent.trim() === 'Elektroberechnung starten') {
+      nxtBtn.textContent = 'Lastfluss-Simulation starten';
+    }
+  }
+
+  function _enhanceSidebar() {
+    const sb = document.getElementById('sidebar');
+    if (!sb || sb.dataset.nbEnhanced === '1') return;
+    sb.dataset.nbEnhanced = '1';
+
+    const tabGeb = document.getElementById('sb-tab-btn-gebaeude');
+    if (tabGeb) {
+      const badge = document.getElementById('geb-count');
+      tabGeb.textContent = 'Objekt-Bestand ';
+      if (badge) tabGeb.appendChild(badge);
+    }
+    const tabEl = document.getElementById('sb-tab-btn-elektro');
+    if (tabEl) {
+      const badge = document.getElementById('sb-asset-count');
+      tabEl.textContent = 'Netz-Elemente ';
+      if (badge) tabEl.appendChild(badge);
+    }
+    const filter = document.getElementById('geb-filter');
+    if (filter) filter.placeholder = 'Objekt, Adresse oder ID filtern…';
+  }
+
+  function _dockCenterViews() {
+    const bookBody = document.getElementById('nb-book-body');
+    if (!bookBody) return;
+    const ids = [
+      'center-gebaeude-view',
+      'center-analyse-view',
+      'center-optimierung-view',
+      'center-vergleich-view',
+      'center-live-view',
+      'center-projekt-view',
+    ];
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el && el.parentElement !== bookBody) {
+        bookBody.appendChild(el);
+      }
+    }
+  }
+
+  function _renderSubnav(aktKap) {
+    const nav = document.getElementById('nb-subnav');
+    if (!nav) return;
+
+    const isExp = document.body.dataset.ekMode === 'expert';
+    const curKey = _aktAnalyseKey();
+    const ort = window.uiOrt?.() || {};
+    const elAkt = window.elTabAktiv?.() || 'netz';
+    const bestandTab = ort.bestandAnsicht === 'tabelle' || _isElementDisplayed(document.getElementById('center-gebaeude-view'));
+
+    if (aktKap === 'bilanz') {
+      if (!_nbAuswCat) _nbAuswCat = _kategorieFuerKey(curKey);
+      const items = (_AUSW_THEMEN[_nbAuswCat] || []).filter(t => !t.expert || isExp);
+      const sig = `bilanz|${_nbAuswCat}|${curKey}|${isExp}`;
+      if (sig === _nbLastSubnavSig && !nav.hidden) return;
+      _nbLastSubnavSig = sig;
+      nav.hidden = false;
+      nav.innerHTML = `
+      <div class="nb-sub-row nb-sub-cats" role="tablist" aria-label="Auswertungs-Kategorien">
+        ${_AUSW_KAT.map(c => (
+          `<button type="button" class="nb-pill-cat${c.id === _nbAuswCat ? ' active' : ''}" data-click="nbSetAuswCat('${c.id}')">${c.label}</button>`
+        )).join('')}
+      </div>
+      <div class="nb-sub-row nb-sub-topics" role="tablist" aria-label="Einzelthemen">
+        ${items.map(t => (
+          `<button type="button" class="nb-pill-topic${t.key === curKey ? ' active' : ''}${t.expert ? ' is-expert' : ''}" data-click="nbGoSection('auswertung','${t.key}')">${t.label}</button>`
+        )).join('')}
+      </div>
+    `;
+    } else if (aktKap === 'bericht') {
+      const sig = `bericht|${curKey}`;
+      if (sig === _nbLastSubnavSig && !nav.hidden) return;
+      _nbLastSubnavSig = sig;
+      nav.hidden = false;
+      nav.innerHTML = `
+      <div class="nb-sub-row nb-sub-cats" role="tablist" aria-label="Bericht & Ansichten">
+        ${_BERICHT_VIEWS.map(v => (
+          `<button type="button" class="nb-pill-cat${v.key === curKey ? ' active' : ''}" data-click="nbGoSection('gutachten','${v.key}')">${v.label}</button>`
+        )).join('')}
+      </div>
+      <div class="nb-sub-row nb-sub-topics" aria-label="Dokumente & Exporte">
+        ${_BERICHT_EXPORTE.map(ex => (
+          `<button type="button" class="nb-pill-topic nb-pill-action" data-click="nbGoSection('gutachten','${ex.key}')">${ex.label}</button>`
+        )).join('')}
+      </div>
+    `;
+    } else if (aktKap === 'strom') {
+      const sig = `strom|${elAkt}`;
+      if (sig === _nbLastSubnavSig && !nav.hidden) return;
+      _nbLastSubnavSig = sig;
+      nav.hidden = false;
+      nav.innerHTML = `
+      <div class="nb-sub-row nb-sub-seg" role="tablist" aria-label="Strom & Solar Teilbereiche">
+        ${_STROM_REITER.map(t => (
+          `<button type="button" class="nb-pill-cat${t.id === elAkt ? ' active' : ''}" data-click="nbSetElTab('${t.id}')">${t.label}</button>`
+        )).join('')}
+      </div>
+    `;
+    } else if (aktKap === 'bestand') {
+      const sig = `bestand|${bestandTab}`;
+      if (sig === _nbLastSubnavSig && !nav.hidden) return;
+      _nbLastSubnavSig = sig;
+      nav.hidden = false;
+      nav.innerHTML = `
+      <div class="nb-sub-row nb-sub-seg" role="group" aria-label="Bestandsansicht">
+        <button type="button" class="nb-pill-cat${!bestandTab ? ' active' : ''}" data-click="uiGebaeudetabelle(false)">Karten-Werkzeuge</button>
+        <button type="button" class="nb-pill-cat${bestandTab ? ' active' : ''}" data-click="uiGebaeudetabelle(true)">Objekt-Matrix (Tabelle)</button>
+      </div>
+    `;
+    } else {
+      if (!nav.hidden) {
+        nav.hidden = true;
+        nav.innerHTML = '';
+        _nbLastSubnavSig = '';
+      }
+    }
+  }
+
+  // ── 6. Live-Synchronisation (Energie-Ring, Konzeptbuch-Text, Kapitel) ──
   function _parsePct(txt) {
     const m = String(txt || '').match(/(\d+(?:[.,]\d+)?)\s*%/);
     if (!m) return null;
@@ -262025,6 +262904,10 @@ html.ne-offen{overflow:hidden}
 
   function nbSyncLive() {
     if (!_nbInitDone) return;
+
+    _enhanceElektroPanel();
+    _syncDynamicStudioCopy();
+    _dockCenterViews();
 
     const geb = Array.isArray(window.gebaeude) ? window.gebaeude : [];
     const edges = (window.netzEdges || []).filter(e => !e.temporallyHidden);
@@ -262085,7 +262968,7 @@ html.ne-offen{overflow:hidden}
         const hatErgebnis = eePct != null || (txtWgk && txtWgk !== '—');
         const ergebnisSatz = hatErgebnis
           ? ` erreicht das Konzept <span class="nb-em-ee">${eePct != null ? `${eePct} % Erneuerbare` : _esc(txtEe)}</span> bei Wärmekosten von <span class="nb-em-wgk">${_esc(txtWgk)}</span>.`
-          : ' – wähle ein Wärmenetz oder Erzeuger für die vollständige Bilanz.';
+          : ' – wähle Trassen oder Erzeuger für die vollständige Bilanz.';
         const bedarfTeil = (txtWaerme !== '—' || txtLast !== '—')
           ? ` (<strong>${_esc(txtWaerme)}</strong>, <strong>${_esc(txtLast)}</strong>)`
           : '';
@@ -262094,7 +262977,25 @@ html.ne-offen{overflow:hidden}
     }
     if (emptyCta) emptyCta.hidden = geb.length > 0;
 
-    // Notebook Header Badges (Objekte, Experte, Thema)
+    // Center-View vs Fachpanel-Slot Zustand synchron halten
+    const centerActive = [
+      'center-gebaeude-view',
+      'center-analyse-view',
+      'center-optimierung-view',
+      'center-vergleich-view',
+      'center-live-view',
+      'center-projekt-view',
+    ].some(id => _isElementDisplayed(document.getElementById(id)));
+
+    const bookBody = document.getElementById('nb-book-body');
+    if (bookBody) bookBody.classList.toggle('nb-has-center', centerActive);
+    document.body.classList.toggle('nb-wide-center', centerActive);
+    if (_nbLastWideCenter !== centerActive) {
+      _nbLastWideCenter = centerActive;
+      setTimeout(() => { window.map?.invalidateSize(); }, 260);
+    }
+
+    // Notebook Header Badges (Quartiers-Objekte, Experte, Thema)
     const objBadge = document.getElementById('nb-obj-count');
     if (objBadge) objBadge.textContent = String(geb.length);
     const sbOpen = !document.getElementById('sidebar')?.classList.contains('collapsed');
@@ -262108,11 +263009,12 @@ html.ne-offen{overflow:hidden}
     const themeBtn = document.getElementById('nb-btn-theme');
     if (themeBtn) themeBtn.textContent = _isDark() ? '☀' : '☾';
 
-    // Aktives Kapitel markieren
+    // Aktives Kapitel & Sub-Navigator synchronisieren
     const akt = _aktivesKapitel();
     document.querySelectorAll('.nb-ch-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.nbCh === akt);
     });
+    _renderSubnav(akt);
   }
 
   function _scheduleSync() {
@@ -262123,7 +263025,7 @@ html.ne-offen{overflow:hidden}
     }, 60);
   }
 
-  // ── 6. Aufbau der Flight-Deck × Living Concept Notebook Schale ─────────
+  // ── 7. Aufbau der Flight-Deck × Living Concept Notebook Schale ─────────
   function _buildFlightDeckHud(mapEl) {
     if (document.getElementById('nb-hud-tl')) return;
     const disableProp = el => {
@@ -262178,10 +263080,10 @@ html.ne-offen{overflow:hidden}
     quick.id = 'nb-hud-quick';
     quick.className = 'nb-hud nb-hud-quick';
     quick.innerHTML = [
-      ['bestand', 'Bestand', '1'],
-      ['netz', 'Wärmenetz', '2'],
-      ['erzeuger', 'Erzeuger', '3'],
-      ['strom', 'Strom & PV', '4'],
+      ['bestand', 'Quartier', '1'],
+      ['netz', 'Trassen', '2'],
+      ['erzeuger', 'Zentrale', '3'],
+      ['strom', 'Strom & Solar', '4'],
     ].map(([id, lbl, k]) => (
       `<button type="button" class="nb-quick-btn" data-click="nbSetChapter('${id}')"><span>${lbl}</span><kbd>${k}</kbd></button>`
     )).join('');
@@ -262224,10 +263126,10 @@ html.ne-offen{overflow:hidden}
     stage.setAttribute('aria-label', 'Living Concept Notebook');
     stage.innerHTML = `
     <div class="nb-book-bar">
-      <div class="nb-book-eyebrow"><span class="nb-book-dot"></span><span>Living Concept Notebook</span></div>
+      <div class="nb-book-eyebrow"><span class="nb-book-dot"></span><span>Energiekonzept Studio</span></div>
       <div class="nb-book-actions">
         <button type="button" class="nb-bar-btn" id="nb-btn-expert" data-click="nbToggleExpert()" title="Zwischen Standard- und Expertenumfang wechseln">Standard</button>
-        <button type="button" class="nb-bar-btn" id="nb-btn-obj" data-click="toggleSidebar()" title="Gebäude- &amp; Objekt-Inspektor ein-/ausblenden">Objekte <span class="nb-bar-badge" id="nb-obj-count">0</span></button>
+        <button type="button" class="nb-bar-btn" id="nb-btn-obj" data-click="toggleSidebar()" title="Quartiers-Objekte &amp; Elemente ein-/ausblenden">Quartiers-Objekte <span class="nb-bar-badge" id="nb-obj-count">0</span></button>
         <button type="button" class="nb-bar-btn" id="nb-btn-full" data-click="nbToggleBookFull()" title="Konzeptbuch vergrößern oder Split anzeigen">⤢ Groß</button>
         <button type="button" class="nb-bar-btn" data-click="toggleMehrMenu()" title="Hilfe, Werkzeuge &amp; Einstellungen">⋯</button>
         <button type="button" class="nb-bar-btn" id="nb-btn-close-book" data-click="nbSetLayout('flight')" title="Konzeptbuch zuklappen (100 % Flight-Deck Karte)" aria-label="Konzeptbuch schließen">✕</button>
@@ -262247,21 +263149,23 @@ html.ne-offen{overflow:hidden}
     </div>
 
     <nav class="nb-chapters" aria-label="Konzept-Kapitel">
-      <button type="button" class="nb-ch-btn active" data-nb-ch="bestand" data-click="nbSetChapter('bestand')"><span class="nb-ch-nr">§1</span>Bestand</button>
-      <button type="button" class="nb-ch-btn" data-nb-ch="netz" data-click="nbSetChapter('netz')"><span class="nb-ch-nr">§2</span>Wärmenetz</button>
-      <button type="button" class="nb-ch-btn" data-nb-ch="erzeuger" data-click="nbSetChapter('erzeuger')"><span class="nb-ch-nr">§3</span>Erzeugung</button>
-      <button type="button" class="nb-ch-btn" data-nb-ch="strom" data-click="nbSetChapter('strom')"><span class="nb-ch-nr">§4</span>Strom &amp; PV</button>
-      <button type="button" class="nb-ch-btn" data-nb-ch="bilanz" data-click="nbSetChapter('bilanz')"><span class="nb-ch-nr">§5</span>Bilanz</button>
-      <button type="button" class="nb-ch-btn" data-nb-ch="bericht" data-click="nbSetChapter('bericht')"><span class="nb-ch-nr">§6</span>Bericht</button>
-      <button type="button" class="nb-ch-btn" data-nb-ch="projekt" data-click="nbSetChapter('projekt')">Projekt</button>
+      <button type="button" class="nb-ch-btn active" data-nb-ch="bestand" data-click="nbSetChapter('bestand')"><span class="nb-ch-nr">01</span>Quartier</button>
+      <button type="button" class="nb-ch-btn" data-nb-ch="netz" data-click="nbSetChapter('netz')"><span class="nb-ch-nr">02</span>Trassen</button>
+      <button type="button" class="nb-ch-btn" data-nb-ch="erzeuger" data-click="nbSetChapter('erzeuger')"><span class="nb-ch-nr">03</span>Zentrale</button>
+      <button type="button" class="nb-ch-btn" data-nb-ch="strom" data-click="nbSetChapter('strom')"><span class="nb-ch-nr">04</span>Strom &amp; Solar</button>
+      <button type="button" class="nb-ch-btn" data-nb-ch="bilanz" data-click="nbSetChapter('bilanz')"><span class="nb-ch-nr">05</span>Simulation</button>
+      <button type="button" class="nb-ch-btn" data-nb-ch="bericht" data-click="nbSetChapter('bericht')"><span class="nb-ch-nr">06</span>Exposé</button>
+      <button type="button" class="nb-ch-btn" data-nb-ch="projekt" data-click="nbSetChapter('projekt')">Steckbrief</button>
     </nav>
+
+    <div class="nb-subnav" id="nb-subnav" hidden></div>
 
     <div class="nb-book-body" id="nb-book-body">
       <div id="nb-slot-panel"></div>
     </div>
   `;
 
-    // Direkt hinter #map einhängen, damit #map (links) und #nb-book-stage (rechts) das 54/46-Split bilden
+    // Direkt hinter #map einhängen, damit #map (links) und #nb-book-stage (rechts) das Split bilden
     const mapEl = document.getElementById('map');
     if (mapEl && mapEl.parentElement === main) {
       mapEl.insertAdjacentElement('afterend', stage);
@@ -262273,33 +263177,54 @@ html.ne-offen{overflow:hidden}
     const lp = document.getElementById('left-panel');
     const slot = stage.querySelector('#nb-slot-panel');
     if (lp && slot) slot.appendChild(lp);
+
+    // Center-Views ebenfalls in #nb-book-body einhängen, damit Karte & Studio-Navigation immer erhalten bleiben
+    _dockCenterViews();
   }
 
   function _setupObservers() {
     if (typeof MutationObserver !== 'function') return;
 
-    // Theme-Wechsel -> Studio-Basiskarte (Positron <-> Dark Matter) & Icon synchronisieren
+    // Theme-Wechsel -> Studio-Basiskarte (Esri Topo <-> Dark OSM) & Icon synchronisieren
     new MutationObserver(() => {
       if (_nbBasemapMode === 'studio') nbSetBasemap('studio');
       _scheduleSync();
     }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-    // Layout-Wechsel aus dem Motor (z. B. Klick auf Auswertung / Gutachten / Projektseite)
+    // Layout-Wechsel aus dem Motor: Auf Desktop Split offen halten (links Live-Karte, rechts Auswertung/Bericht)
     new MutationObserver(() => {
       const uiLay = document.body.dataset.uiLayout;
       const curNb = document.body.dataset.nbLayout;
-      if ((uiLay === 'nav' || uiLay === 'seite') && curNb !== 'book') {
-        document.body.dataset.nbLayout = 'book';
-        const fullBtn = document.getElementById('nb-btn-full');
-        if (fullBtn) fullBtn.textContent = '◧ Split';
-      } else if (uiLay === 'karte' && curNb === 'book') {
+      if ((uiLay === 'nav' || uiLay === 'seite') && curNb === 'flight') {
+        document.body.dataset.nbLayout = _nbManualBook ? 'book' : 'split';
+      } else if (uiLay === 'karte' && curNb === 'book' && !_nbManualBook) {
         document.body.dataset.nbLayout = _isCompact() ? 'flight' : _nbPreferredMapLayout;
-        const fullBtn = document.getElementById('nb-btn-full');
-        if (fullBtn) fullBtn.textContent = '⤢ Groß';
         setTimeout(() => window.map?.invalidateSize(), 260);
       }
       _scheduleSync();
-    }).observe(document.body, { attributes: true, attributeFilter: ['data-ui-layout', 'data-ui-akt-sparte', 'data-ek-mode', 'class'] });
+    }).observe(document.body, {
+      attributes: true,
+      attributeFilter: ['data-ui-layout', 'data-ui-akt-sparte', 'data-ui-akt-abschnitt', 'data-ek-mode', 'class'],
+    });
+
+    // Center-Views & Elektro-Panel beobachten (Elektro wird lazy injiziert, Center-Views ändern style/hidden)
+    for (const id of [
+      'lp-elektro',
+      'center-gebaeude-view',
+      'center-analyse-view',
+      'center-optimierung-view',
+      'center-vergleich-view',
+      'center-live-view',
+      'center-projekt-view',
+    ]) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (id === 'lp-elektro') {
+        new MutationObserver(_scheduleSync).observe(el, { childList: true, attributes: true, attributeFilter: ['data-el-tab-akt'] });
+      } else {
+        new MutationObserver(_scheduleSync).observe(el, { attributes: true, attributeFilter: ['style', 'hidden'] });
+      }
+    }
 
     // Live-Kennzahlen aus #footer-status & Header spiegeln
     for (const id of ['footer-status', 'header-projekt-name', 'year-display', 'var-pills', 'lp-netz-laenge']) {
@@ -262329,6 +263254,10 @@ html.ne-offen{overflow:hidden}
 
     _buildFlightDeckHud(mapEl);
     _buildNotebookStage(main);
+    _enhanceGebietPanel();
+    _enhanceErzeugerPanel();
+    _enhanceElektroPanel();
+    _enhanceSidebar();
     _injectBasemapPicker();
     _setupObservers();
 
@@ -262337,7 +263266,7 @@ html.ne-offen{overflow:hidden}
     _nbPreferredMapLayout = startLayout;
     document.body.dataset.nbLayout = startLayout;
 
-    // Ruhige Architektur-Basiskarte (Carto Positron / Dark Matter) als Standard setzen
+    // Farbenfrohe, aufgeräumte Studio-Basiskarte (Esri Topo / Dark OSM) als Standard
     nbSetBasemap('studio');
     nbSyncLive();
 
@@ -262349,10 +263278,13 @@ html.ne-offen{overflow:hidden}
 
   var notebookShell = /*#__PURE__*/Object.freeze({
     __proto__: null,
+    nbGoSection: nbGoSection,
     nbInit: nbInit,
     nbQuickLoadBirkenhof: nbQuickLoadBirkenhof,
+    nbSetAuswCat: nbSetAuswCat,
     nbSetBasemap: nbSetBasemap,
     nbSetChapter: nbSetChapter,
+    nbSetElTab: nbSetElTab,
     nbSetLayout: nbSetLayout,
     nbSimStop: nbSimStop,
     nbSimTogglePlay: nbSimTogglePlay,
@@ -262371,7 +263303,7 @@ html.ne-offen{overflow:hidden}
     {
       pill: 'Schritt 1 von 5 · Überblick',
       titel: 'Quartiersplanung direkt auf der Karte',
-      text: 'Willkommen im Energiekonzept Studio. Links sehen Sie das Musterquartier Birkenhof im ruhigen Architektur-Kartenstil – oben rechts zeigt der Live-Energie-Ring jederzeit den erneuerbaren Anteil und die Wärmekosten.',
+      text: 'Willkommen im Energiekonzept Studio. Links sehen Sie das Musterquartier Birkenhof auf der klaren topografischen Studio-Karte – oben rechts zeigt der Live-Energie-Ring jederzeit den erneuerbaren Anteil und die Wärmekosten.',
       aktion: () => {
         window.nbSetLayout?.(window.innerWidth <= 1100 ? 'flight' : 'split');
         window.nbSetChapter?.('bestand');
@@ -262379,36 +263311,36 @@ html.ne-offen{overflow:hidden}
       },
     },
     {
-      pill: 'Schritt 2 von 5 · Bestand',
+      pill: 'Schritt 2 von 5 · Quartier & Daten',
       titel: 'Gebäude, Grundrisse & Bedarf in Minuten',
-      text: 'Im Kapitel §1 Bestand werden Gebäude direkt aus OpenStreetMap, per Excel/KI-Import oder als Grundriss auf der Karte erfasst. Rechts im Konzeptbuch aktualisieren sich Bedarf und Spitzenlast bei jeder Änderung sofort.',
+      text: 'Im Kapitel 01 · Quartier & Daten werden Gebäude direkt aus OpenStreetMap, per Tabellen-/KI-Import oder als Grundriss auf der Karte erfasst. Im Cockpit aktualisieren sich Bedarf und Spitzenlast bei jeder Änderung sofort.',
       aktion: () => {
         window.nbSetChapter?.('bestand');
         window.ekZoomAufGebaeude?.();
       },
     },
     {
-      pill: 'Schritt 3 von 5 · Wärmenetz',
+      pill: 'Schritt 3 von 5 · Trassen & Netz',
       titel: 'Wärmenetz automatisch trassieren & prüfen',
-      text: 'In §2 Wärmenetz wählen Sie die Heizzentrale direkt auf der Karte und berechnen straßenfolgende Leitungen samt Nennweiten (DN), Druckverlusten und Netzverlusten – ohne verschachtelte GIS-Menüs.',
+      text: 'Unter 02 · Trassen & Netz setzen Sie den Einspeisepunkt direkt auf der Karte und berechnen straßenfolgende Leitungen samt Nennweiten (DN), Druckverlusten und Netzverlusten – ohne verschachtelte GIS-Menüs.',
       aktion: () => {
         window.nbSetChapter?.('netz');
         window.ekZoomAufGebaeude?.();
       },
     },
     {
-      pill: 'Schritt 4 von 5 · Erzeugung & Zeitstrahl',
+      pill: 'Schritt 4 von 5 · Wärmezentrale & Zeitstrahl',
       titel: 'Erzeuger-Mix & Ausbaupfad 2026–2050',
-      text: 'In §3 Erzeugung kombinieren Sie Wärmepumpen, Speicher, Geothermie oder Spitzenlastkessel. Unten auf der Karte lässt sich der Sanierungs- und Ausbaupfad über die Jahre live durchspielen.',
+      text: 'In 03 · Wärmezentrale kombinieren Sie Wärmepumpen, Speicher, Geothermie oder Spitzenlastkessel. Unten auf der Karte lässt sich der Sanierungs- und Ausbaupfad über die Jahre live durchspielen.',
       aktion: () => {
         window.nbSetChapter?.('erzeuger');
         window.setGlobalYear?.(2035);
       },
     },
     {
-      pill: 'Schritt 5 von 5 · Bilanz & Gutachten',
-      titel: 'Wirtschaftlichkeit nach VDI 2067 & 1-Klick-Bericht',
-      text: 'Im Kapitel §5 Bilanz stehen Wärmegestehungskosten, CO₂-Einsparung, Variantenvergleich und der fertige Gutachten-Export bereit. Beenden Sie jetzt die Tour, um das Quartier komplett frei selbst auszuprobieren.',
+      pill: 'Schritt 5 von 5 · Simulation & Exposé',
+      titel: 'Wirtschaftlichkeit nach VDI 2067 & 1-Klick-Exposé',
+      text: 'Im Bereich 05 · Simulation & Bilanz stehen Wärmegestehungskosten, CO₂-Einsparung, Szenarien-Matrix und das fertige Exposé bereit – bei Bedarf direkt im Split mit der Live-Karte. Beenden Sie jetzt die Tour zum freien Testen.',
       aktion: () => {
         window.setGlobalYear?.(2026);
         window.nbSetChapter?.('bilanz');
